@@ -1,6 +1,6 @@
 import { Redirect, Stack } from "expo-router";
 
-const userLoggedIn = true;
+const userLoggedIn = false;
 
 export default function ProtectedLayout() {
 

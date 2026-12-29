@@ -38,7 +38,7 @@ export default function RootLayout() {
   return (
     <RepositoryProvider value={SupabaseRepository}>
       <ThemeProvider theme={theme}>
-        <Stack screenOptions={{ contentStyle: { backgroundColor: theme.colors.mainBackground } }}>
+        <Stack screenOptions={{ headerShown: false, fullScreenGestureEnabled: true, contentStyle: { backgroundColor: theme.colors.mainBackground } }}>
           <Stack.Screen name="(protected)" options={{ headerShown: false }} />
           <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
         </Stack>
