@@ -1,7 +1,8 @@
-import { Category, CategoryCode } from "../domain/category/Category";
-import { ICategoryRepo } from "../domain/category/ICategoryRepo";
-import { City, CityPreview } from "../domain/city/City";
-import { ICityRepo } from "../domain/city/ICityRepo";
+
+import { Category, CategoryCode } from "@/src/domain/category/Category";
+import { ICategoryRepo } from "@/src/domain/category/ICategoryRepo";
+import { City, CityPreview } from "@/src/domain/city/City";
+import { ICityRepo } from "@/src/domain/city/ICityRepo";
 import { supabase } from "./supabase";
 
 const storageURL = process.env.EXPO_PUBLIC_SUPABASE_STORAGE_URL;

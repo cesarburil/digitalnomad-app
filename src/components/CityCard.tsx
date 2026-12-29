@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { ImageBackground, ImageBackgroundProps, ImageSourcePropType, Pressable } from "react-native";
+import { ImageBackground, ImageBackgroundProps, Pressable } from "react-native";
 import { CityPreview } from "../domain/city/City";
 import useAppTheme from "../theme/useAppTheme";
 import BlackOpacity from "./BlackOpacity";
@@ -16,12 +16,11 @@ export default function CityCard({ cityPreview, style }: CityCardProps) {
 
   const { spacing } = useAppTheme();
 
-
   return (
     <Link push href={`/(protected)/city-details/${cityPreview.id}`} asChild>
       <Pressable>
         <ImageBackground
-          source={cityPreview.coverImage as ImageSourcePropType}
+          source={typeof cityPreview.coverImage === 'number' ? cityPreview.coverImage : { uri: cityPreview.coverImage }}
           style={[{ width: '100%', height: 200 }, style]} imageStyle={{ borderRadius: spacing.s20 }}>
           <BlackOpacity />
           <Box style={{ flex: 1, justifyContent: "space-between", padding: spacing.s10 }}>

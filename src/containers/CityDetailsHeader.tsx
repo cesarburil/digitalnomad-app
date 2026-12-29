@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { ImageBackground, ImageSourcePropType, ScrollView } from "react-native";
+import { ImageBackground, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BlackOpacity from "../components/BlackOpacity";
 import { Box } from "../components/Box";
@@ -18,7 +18,7 @@ export default function CityDetailsHeader({ coverImage, categories }: CityDetail
 
 
       <ImageBackground
-        source={coverImage as ImageSourcePropType}
+        source={typeof coverImage === 'number' ? coverImage : { uri: coverImage }}
         style={{ width: '100%', height: 250 }}
         imageStyle={{ borderBottomLeftRadius: 20, borderBottomRightRadius: 20 }}>
 

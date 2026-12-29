@@ -4,7 +4,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
-import { InMemoryRepository } from '@/src/infra/repositories/adapters/inMemory';
+import { SupabaseRepository } from '@/src/infra/repositories/adapters/supabase';
 import { RepositoryProvider } from '@/src/infra/repositories/RepositoryProvider';
 import { useFonts } from "expo-font";
 
@@ -36,7 +36,7 @@ export default function RootLayout() {
   }
 
   return (
-    <RepositoryProvider value={InMemoryRepository}>
+    <RepositoryProvider value={SupabaseRepository}>
       <ThemeProvider theme={theme}>
         <Stack screenOptions={{ contentStyle: { backgroundColor: theme.colors.mainBackground } }}>
           <Stack.Screen name="(protected)" options={{ headerShown: false }} />
