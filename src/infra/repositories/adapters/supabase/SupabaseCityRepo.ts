@@ -30,7 +30,7 @@ export class SupabaseCityRepo implements ICityRepo {
         name: row.name,
         country: row.country,
         coverImage: `${storageURL}/${row.cover_image}`
-      }))
+      }) as CityPreview)
     } catch (error) {
       throw error
     }

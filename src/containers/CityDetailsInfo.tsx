@@ -1,6 +1,7 @@
-import { Box } from "../components/Box";
-import { Text } from "../components/Text";
-import { City } from "../domain/city/City";
+import { City } from "../domain/city/City"
+import { Box } from "../ui/components/Box"
+import { Text } from "../ui/components/Text"
+
 
 type CityDetailsInfoProps = Pick<City, "name" | "country" | "description">
 

@@ -1,4 +1,4 @@
-import theme from '@/src/theme/theme';
+import theme from '@/src/ui/theme/theme';
 import { ThemeProvider } from '@shopify/restyle';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';

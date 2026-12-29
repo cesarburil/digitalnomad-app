@@ -1,11 +1,11 @@
 import { ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Box } from "../components/Box";
-import CityCard from "../components/CityCard";
-import { Text } from "../components/Text";
 import { City } from "../domain/city/City";
 import { useGetRelatedCities } from "../domain/city/operations/useGetRelatedCities";
-import useAppTheme from "../theme/useAppTheme";
+import { Box } from "../ui/components/Box";
+import CityCard from "../ui/components/CityCard";
+import { Text } from "../ui/components/Text";
+import useAppTheme from "../ui/theme/useAppTheme";
 
 type Props = Pick<City, "id">
 

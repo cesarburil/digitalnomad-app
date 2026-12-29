@@ -74,7 +74,7 @@ function AttractionHeader({ title, progress }: { title: string, progress: Shared
         <Text variant="title22">{title}</Text>
       </Box>
       <Animated.View style={iconAnimatedStyle}>
-        <Icon size={28} name="Chevron-down"> </Icon>
+        <Icon size={28} name="Chevron-down" />
       </Animated.View>
     </Animated.View>)
 }

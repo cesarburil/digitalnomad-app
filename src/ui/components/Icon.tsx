@@ -3,7 +3,7 @@ import { ThemeColors } from "../theme/theme";
 import useAppTheme from "../theme/useAppTheme";
 
 const IconFromIcoMoon = createIconSetFromIcoMoon(
-  require("../../assets/icomoon/selection.json"),
+  require("../../../assets/icomoon/selection.json"),
   'IcoMoon',
   'icomoon.ttf'
 )

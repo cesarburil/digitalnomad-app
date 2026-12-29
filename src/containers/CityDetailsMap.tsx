@@ -1,9 +1,9 @@
-import { Box } from "../components/Box";
-import { Text } from "../components/Text";
-
 import MapView from "react-native-maps";
 import { City } from "../domain/city/City";
-import useAppTheme from "../theme/useAppTheme";
+import { Box } from "../ui/components/Box";
+import { Text } from "../ui/components/Text";
+import useAppTheme from "../ui/theme/useAppTheme";
+
 
 type CityDetailsMapProps = Pick<City, 'location'>
 

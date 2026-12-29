@@ -1,12 +1,13 @@
 import { router } from "expo-router";
 import { ImageBackground, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import BlackOpacity from "../components/BlackOpacity";
-import { Box } from "../components/Box";
-import CategoryPill from "../components/CategoryPill";
-import { Icon } from "../components/Icon";
-import IconButton from "../components/IconButton";
 import { City } from "../domain/city/City";
+import BlackOpacity from "../ui/components/BlackOpacity";
+import { Box } from "../ui/components/Box";
+import CategoryPill from "../ui/components/CategoryPill";
+import { Icon } from "../ui/components/Icon";
+import IconButton from "../ui/components/IconButton";
+
 
 type CityDetailsHeaderProps = Pick<City, "categories" | "coverImage">
 
