@@ -1,6 +1,6 @@
 import Attraction from "../components/Attraction";
 import { Box } from "../components/Box";
-import { City } from "../types";
+import { City } from "../domain/city/City";
 
 type AttractionsProps = Pick<City, "touristAttractions">
 

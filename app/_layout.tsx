@@ -4,6 +4,8 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
+import { InMemoryRepository } from '@/src/infra/repositories/adapters/inMemory';
+import { RepositoryProvider } from '@/src/infra/repositories/RepositoryProvider';
 import { useFonts } from "expo-font";
 
 export const unstable_settings = {
@@ -34,13 +36,15 @@ export default function RootLayout() {
   }
 
   return (
-    <ThemeProvider theme={theme}>
-      <Stack screenOptions={{ contentStyle: { backgroundColor: theme.colors.mainBackground } }}>
-        <Stack.Screen name="(protected)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style='dark' />
-    </ThemeProvider>
+    <RepositoryProvider value={InMemoryRepository}>
+      <ThemeProvider theme={theme}>
+        <Stack screenOptions={{ contentStyle: { backgroundColor: theme.colors.mainBackground } }}>
+          <Stack.Screen name="(protected)" options={{ headerShown: false }} />
+          <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        </Stack>
+        <StatusBar style='dark' />
+      </ThemeProvider>
+    </RepositoryProvider>
   );
 
 }

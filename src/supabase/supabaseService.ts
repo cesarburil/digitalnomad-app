@@ -1,11 +1,14 @@
-import { Category, CategoryCode, City, CityPreview } from "../types";
+import { Category, CategoryCode } from "../domain/category/Category";
+import { ICategoryRepo } from "../domain/category/ICategoryRepo";
+import { City, CityPreview } from "../domain/city/City";
+import { ICityRepo } from "../domain/city/ICityRepo";
 import { supabase } from "./supabase";
 
 const storageURL = process.env.EXPO_PUBLIC_SUPABASE_STORAGE_URL;
 
 export type CityFilters = {
   name?: string;
-  categoryId?: string | null
+  categoryId?: string | null;
 }
 
 async function findCategories(): Promise<Category[]> {
@@ -119,4 +122,5 @@ async function findAll(filters: CityFilters): Promise<CityPreview[]> {
 }
 
 
-export const supabaseService = { findAll, findCategories, findById, findRelatedCities }
+export const supabaseCityRepo: ICityRepo = { findAll, findById, findRelatedCities }
+export const supabaseCategoryRepo: ICategoryRepo = { findCategories }

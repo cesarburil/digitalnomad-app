@@ -3,15 +3,15 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Box } from "../components/Box";
 import CityCard from "../components/CityCard";
 import { Text } from "../components/Text";
-import { useRelatedCities } from "../data/useRelatedCities";
+import { City } from "../domain/city/City";
+import { useGetRelatedCities } from "../domain/city/operations/useGetRelatedCities";
 import useAppTheme from "../theme/useAppTheme";
-import { City } from "../types";
 
 type Props = Pick<City, "id">
 
 export default function CityDetailsRelatedCities({ id }: Props) {
 
-  const { data } = useRelatedCities(id);
+  const { data } = useGetRelatedCities(id);
 
   const { spacing } = useAppTheme();
 

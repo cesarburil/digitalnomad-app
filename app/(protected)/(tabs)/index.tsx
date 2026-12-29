@@ -2,14 +2,12 @@ import { Box } from '@/src/components/Box';
 import CityCard from '@/src/components/CityCard';
 import Screen from '@/src/components/Screen';
 import CityFilter from '@/src/containers/CityFilter';
-import { useCategories } from '@/src/data/useCategories';
-import { useCities } from '@/src/data/useCities';
+import { useCategoryFindAll } from '@/src/domain/category/operations/useCategoryFindAll';
+import { CityPreview } from '@/src/domain/city/City';
+import { useCityFindAll } from '@/src/domain/city/operations/useCityFindAll';
 import useDebounce from '@/src/hooks/useDebounce';
 import useAppTheme from '@/src/theme/useAppTheme';
-import { CityPreview } from '@/src/types';
 import { useScrollToTop } from '@react-navigation/native';
-
-
 import { useRef, useState } from 'react';
 import { ListRenderItemInfo } from 'react-native';
 import Animated, { FadingTransition } from 'react-native-reanimated';
@@ -23,11 +21,14 @@ export default function HomeScreen() {
 
   const debounced = useDebounce(cityName);
 
-  const { data : cities } = useCities({name: debounced, categoryId: selectedCategoryId});
+  const { data: cities } = useCityFindAll({
+    name: debounced,
+    categoryId: selectedCategoryId
+  });
 
   const { top } = useSafeAreaInsets();
 
-  const { data : categories } = useCategories();
+  const { data: categories } = useCategoryFindAll();
 
   const flatListRef = useRef(null);
   useScrollToTop(flatListRef);
@@ -54,7 +55,7 @@ export default function HomeScreen() {
             categories={categories}
             cityName={cityName}
             onChangeCityName={setCityName}
-            selectedCategoryId={selectedCategoryId}
+            selectedCategoryId={selectedCategoryId!}
             onChangeSelectedCategoryId={setSelectedCategoryId}
           />
         } />
@@ -62,3 +63,4 @@ export default function HomeScreen() {
     </Screen>
   );
 }
+

@@ -2,20 +2,20 @@ import { Box } from "../components/Box";
 import { Text } from "../components/Text";
 
 import MapView from "react-native-maps";
+import { City } from "../domain/city/City";
 import useAppTheme from "../theme/useAppTheme";
-import { City } from "../types";
 
 type CityDetailsMapProps = Pick<City, 'location'>
 
-export default function CityDetailsMap({location}: CityDetailsMapProps) {
-  const {borderRadii} = useAppTheme();
+export default function CityDetailsMap({ location }: CityDetailsMapProps) {
+  const { borderRadii } = useAppTheme();
   return (
     <Box padding="s10">
       <Text variant="title22" mb="s8">
         Mapa
       </Text>
       <MapView
-        style={{width: '100%', height: 200, borderRadius: borderRadii.default}}
+        style={{ width: '100%', height: 200, borderRadius: borderRadii.default }}
         initialRegion={{
           latitude: location?.latitude,
           longitude: location?.longitude,

@@ -5,9 +5,9 @@ import { BottomSheetMap } from "@/src/containers/BottomSheetMap";
 import CityDetailsHeader from "@/src/containers/CityDetailsHeader";
 import CityDetailsInfo from "@/src/containers/CityDetailsInfo";
 import CityDetailsMap from "@/src/containers/CityDetailsMap";
+import CityDetailsRelatedCities from "@/src/containers/CityDetailsRelatedCities";
 import CityDetailsTouristAttractions from "@/src/containers/CityDetailsTouristAttractions";
-import CityDetailsRelatedCities from "@/src/containers/CityDetialsRelatedCities";
-import useCityDetails from "@/src/data/useCityDetails";
+import { useCityFindById } from "@/src/domain/city/operations/useCityFindById";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Pressable, ScrollView } from "react-native";
 import { useSharedValue } from "react-native-reanimated";
@@ -16,7 +16,7 @@ export default function CityDetailsScreen() {
 
   const { id } = useLocalSearchParams<{ id: string }>();
 
-  const { data: city } = useCityDetails(id);
+  const { data: city } = useCityFindById(id);
 
   const bottomSheetIsOpen = useSharedValue(false);
   function toggleBottomSheet() {
@@ -33,7 +33,7 @@ export default function CityDetailsScreen() {
     )
   }
 
-  return (
+  return (<>
     <ScrollView >
       <Screen>
         <CityDetailsHeader
@@ -51,7 +51,7 @@ export default function CityDetailsScreen() {
 
           <Divider />
 
-          <Pressable  onPress={toggleBottomSheet}>
+          <Pressable onPress={toggleBottomSheet}>
             <CityDetailsMap location={city?.location} />
           </Pressable>
 
@@ -62,7 +62,7 @@ export default function CityDetailsScreen() {
         </Screen>
       </Screen>
 
-      <BottomSheetMap location={city?.location} isOpen={bottomSheetIsOpen} onPress={toggleBottomSheet}></BottomSheetMap>
     </ScrollView>
+    <BottomSheetMap location={city?.location} isOpen={bottomSheetIsOpen} onPress={toggleBottomSheet}></BottomSheetMap></>
   )
 }

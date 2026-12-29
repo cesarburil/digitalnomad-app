@@ -8,7 +8,7 @@ type UseFetchDataReturn<DataT> = {
 
 export function useFetchData<DataT>(
   fetchData: () => Promise<DataT>,
-  dependencies: React.DependencyList
+  dependencies: React.DependencyList = []
 ): UseFetchDataReturn<DataT> {
 
   const [data, setData] = useState<DataT>();
@@ -30,7 +30,7 @@ export function useFetchData<DataT>(
 
   useEffect(() => {
     _fetchData();
-  }, [dependencies])
+  }, dependencies)
 
   return { data, isLoading, error }
 

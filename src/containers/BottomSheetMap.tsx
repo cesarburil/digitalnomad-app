@@ -3,8 +3,8 @@ import MapView from "react-native-maps";
 import { BottomSheet, BottomSheetProps } from "../components/BottomSheet";
 import { Box } from "../components/Box";
 import IconButton from "../components/IconButton";
+import { City } from "../domain/city/City";
 import useAppTheme from "../theme/useAppTheme";
-import { City } from "../types";
 
 
 type BottomSheetMapProps = Omit<BottomSheetProps, "children"> & {
