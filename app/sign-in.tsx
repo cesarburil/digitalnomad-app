@@ -1,3 +1,4 @@
+import { useAuthSignIn } from "@/src/domain/auth/operations/useAuthSignIn";
 import Screen from "@/src/ui/components/Screen";
 import { useState } from "react";
 import { Button, StyleSheet, TextInput } from "react-native";
@@ -7,9 +8,10 @@ export default function SignInScreen() {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const { mutate: signIn } = useAuthSignIn()
 
   const handleSignin = () => {
-    alert("Hello")
+    signIn({ email, password })
   }
 
   return (

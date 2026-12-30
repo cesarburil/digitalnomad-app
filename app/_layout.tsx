@@ -4,7 +4,9 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
-import { SupabaseRepository } from '@/src/infra/repositories/adapters/supabase';
+import { AlertFeedback } from '@/src/infra/feedbackService/adapters/Alert/AlertFeedback';
+import { FeedbackProvider } from '@/src/infra/feedbackService/FeedbackProvider';
+import { InMemoryRepository } from '@/src/infra/repositories/adapters/inMemory';
 import { RepositoryProvider } from '@/src/infra/repositories/RepositoryProvider';
 import { useFonts } from "expo-font";
 
@@ -36,15 +38,17 @@ export default function RootLayout() {
   }
 
   return (
-    <RepositoryProvider value={SupabaseRepository}>
-      <ThemeProvider theme={theme}>
-        <Stack screenOptions={{ headerShown: false, fullScreenGestureEnabled: true, contentStyle: { backgroundColor: theme.colors.mainBackground } }}>
-          <Stack.Screen name="(protected)" options={{ headerShown: false }} />
-          <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-        </Stack>
-        <StatusBar style='dark' />
-      </ThemeProvider>
-    </RepositoryProvider>
+    <FeedbackProvider value={AlertFeedback}>
+      <RepositoryProvider value={InMemoryRepository}>
+        <ThemeProvider theme={theme}>
+          <Stack screenOptions={{ headerShown: false, fullScreenGestureEnabled: true, contentStyle: { backgroundColor: theme.colors.mainBackground } }}>
+            <Stack.Screen name="(protected)" options={{ headerShown: false }} />
+            <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+          </Stack>
+          <StatusBar style='dark' />
+        </ThemeProvider>
+      </RepositoryProvider>
+    </FeedbackProvider>
   );
 
 }

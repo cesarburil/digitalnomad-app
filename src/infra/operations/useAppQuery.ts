@@ -19,6 +19,7 @@ export function useAppQuery<DataT>(
     try {
       setIsLoading(true);
       const _data = await fetchData();
+      setError(error);
       setData(_data)
     }
     catch (e) {
